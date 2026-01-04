@@ -1,0 +1,231 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Año Nuevo - Vida Nueva </title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #9F2020;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #928F8F;
+      border: 3px solid #000000;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #444242;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #FFD5D5;
+      border: 3px solid #000000;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.5;
+      animation: appear 0.8s ease-out forwards;
+
+
+
+}
+
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+
+.volume-control {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #FFD5D5;
+  padding: 10px 15px;
+  border-radius: 15px;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  z-index: 10;
+}
+
+#typeText {
+  font-size: 17px;
+}
+
+#typeTextBig {
+  font-size: 24px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Ingresar Contraseña Super Secreta</h2>
+  <h2> Pista: Ninguna Muajaja</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 4 Enero 2026 </h3>
+    <h3>🎨🖌️ Sofia </h3>
+    <p id="typeText"></p>
+<p id="typeTextBig"></p>
+  </div>
+  <div class="volume-control">
+  🔈
+  <input
+    type="range"
+    min="0"
+    max="1"
+    step="0.01"
+    value="0.3"
+    id="volumeSlider"
+  >
+</div>
+
+</div>
+<script>
+
+  const keySound = new Audio("click.mp3");
+keySound.volume = 0.5;
+
+
+const bgMusic = new Audio("music.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.3;
+
+
+const textNormal = `
+Un nuevo año empieza, una nueva oportunidad para querer cumplir metas, sueños y todo lo que intentamos proponernos, el 2025 dejo lo suyo, trayendo nuevas y buenas personas en ambas vidas, pero con eso, tambien se habra dejado muchas dudas y preguntas sin respuesta, por bueno.. motivos cualquiera, y es por eso, que este año, voy a empezar a cambiar algunas cosas, empezar el año de la mejor manera posible, con algo que diria que sera muy importante para mi, quiero ser claro desde el principio de este nuevo comienzo, asi que, me animare, y voy a decirtelo porfin, Sofi...
+`;
+
+const textBig = `
+¿Quieres Ser Mi Novia?
+`;
+
+function typeWriter(text, elementId, speed, onComplete) {
+  let index = 0;
+  const element = document.getElementById(elementId);
+  element.textContent = "";
+
+  function write() {
+    if (index < text.length) {
+      element.textContent += text.charAt(index);
+      index++;
+      setTimeout(write, speed);
+    } else {
+      // cuando termina de escribir
+      if (onComplete) {
+        onComplete();
+      }
+    }
+  }
+
+  write();
+}
+
+
+
+
+  const correctPassword = '1503';
+  let input = '';
+  function enterDigit(digit) {
+    keySound.currentTime = 0;
+  keySound.play();
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+        bgMusic.play();
+        typeWriter(textNormal, "typeText", 60, () => {
+  typeWriter(textBig, "typeTextBig", 130);
+});
+
+        const volumeSlider = document.getElementById("volumeSlider");
+
+volumeSlider.addEventListener("input", () => {
+  bgMusic.volume = volumeSlider.value;
+});
+
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+
+      }
+    }
+  }
+</script>
+</body>
+</html>
